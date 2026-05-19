@@ -1,0 +1,24 @@
+package com.example.kotlindemo.base.common
+
+interface BaseView {
+    /**
+     * Gọi trước khi khởi tạo view
+     */
+    fun onPrepareInitView() {}
+
+    /**
+     * Gọi sau khi đã khởi tạo view
+     */
+    fun onInitView()
+
+    /**
+     * Gọi sau khi view được khởi tạo, quan sát dữ liệu
+     */
+    fun onObserverViewModel() {}
+
+    /**
+     * Gọi khi destroy view (khi sử dụng replace fragment) để tránh gây ra leak nếu như khởi tạo
+     * các đối tượng từ onViewCreated() trở đi
+     */
+    fun onCleaned() {}
+}

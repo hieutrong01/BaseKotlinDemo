@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+    <LinearLayout
+        android:id="@+id/bottom_nav_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="16dp"
+        android:gravity="center"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Main Wrapper -->
+        <FrameLayout
+            android:id="@+id/main_nav_wrapper"
+            android:layout_width="0dp"
+            android:layout_height="78dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="16dp"
+            android:clipChildren="false"
+            android:clipToPadding="false">
+
+            <!-- Main Pill Background (BlurView) -->
+            <eightbitlab.com.blurview.BlurView
+                android:id="@+id/blurViewMain"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_glass_pill"
+                app:blurOverlayColor="#00FFFFFF" />
+
+            <!-- Water Drop Indicator (Giờ nằm cùng cấp với BlurView, không bị padding làm lệch tâm) -->
+            <View
+                android:id="@+id/water_drop_indicator"
+                android:layout_width="0dp"
+                android:layout_height="68dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_nav_item_selected" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingTop="4dp"
+                android:paddingBottom="8dp"
+                android:paddingHorizontal="12dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <!-- Container cho các nút -->
+                <LinearLayout
+                    android:id="@+id/nav_items_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:baselineAligned="false">
+
+                    <!-- Item 1: Trang chủ -->
+                    <LinearLayout
+                        android:id="@+id/nav_home"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@android:color/transparent">
+
+                        <ImageView
+                            android:id="@+id/icon_home"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/ic_home_planet"
+                            app:tint="#FFFFFF" />
+
+                        <TextView
+                            android:id="@+id/text_home"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Trang chủ"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <!-- Item 2: Dịch vụ -->
+                    <LinearLayout
+                        android:id="@+id/nav_services"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@android:color/transparent">
+
+                        <ImageView
+                            android:id="@+id/icon_services"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@android:drawable/ic_menu_manage"
+                            app:tint="#333333" />
+
+                        <TextView
+                            android:id="@+id/text_services"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Dịch vụ"
+                            android:textColor="#333333"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <!-- Item 3: VNPT Shop -->
+                    <LinearLayout
+                        android:id="@+id/nav_shop"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@android:color/transparent">
+
+                        <ImageView
+                            android:id="@+id/icon_shop"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@android:drawable/ic_menu_myplaces"
+                            app:tint="#333333" />
+
+                        <TextView
+                            android:id="@+id/text_shop"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="VNPT Shop"
+                            android:textColor="#333333"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                    <!-- Item 4: Ưu đãi -->
+                    <LinearLayout
+                        android:id="@+id/nav_offers"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:background="@android:color/transparent">
+
+                        <ImageView
+                            android:id="@+id/icon_offers"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@android:drawable/ic_menu_agenda"
+                            app:tint="#333333" />
+
+                        <TextView
+                            android:id="@+id/text_offers"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ưu đãi"
+                            android:textColor="#333333"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:maxLines="1"
+                            android:singleLine="true"
+                            android:layout_marginTop="2dp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </FrameLayout>
+        </FrameLayout>
+
+        <!-- Extra Menu Button -->
+        <eightbitlab.com.blurview.BlurView
+            android:id="@+id/blurViewExtra"
+            android:layout_width="78dp"
+            android:layout_height="78dp"
+            app:blurOverlayColor="#00FFFFFF"
+            android:background="@drawable/bg_glass_pill">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="center"
+                android:src="@android:drawable/ic_menu_add"
+                app:tint="#333333" />
+        </eightbitlab.com.blurview.BlurView>
+
+    </LinearLayout>
+</layout>

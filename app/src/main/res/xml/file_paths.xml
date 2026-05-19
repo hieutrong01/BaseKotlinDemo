@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Cung cấp quyền truy cập vào các tệp trong thư mục cache nội bộ của ứng dụng -->
+    <external-cache-path name="my_images" path="." />
+</paths>
+

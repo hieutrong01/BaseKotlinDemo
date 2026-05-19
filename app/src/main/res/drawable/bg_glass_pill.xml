@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- LỚP 1: Fake Shadow / Outer Glow -->
+    <item android:top="4dp" android:left="2dp" android:right="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="36dp" />
+            <solid android:color="#0A000000" /> <!-- Bóng xám nhạt -->
+        </shape>
+    </item>
+    <item android:top="2dp" android:left="1dp" android:right="1dp" android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="36dp" />
+            <solid android:color="#14000000" /> <!-- Bóng đen mờ tạo độ sâu -->
+        </shape>
+    </item>
+
+    <!-- LỚP 2: Đã gỡ bỏ (Để nền trong suốt hoàn toàn, nhường chỗ cho BlurView) -->
+
+    <!-- LỚP 3: Inner Tint (Ám màu trắng xám nhẹ để tạo độ dày của khối thuỷ tinh trong suốt) -->
+    <item android:bottom="4dp" android:left="0dp" android:right="0dp" android:top="0dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="36dp" />
+            <gradient
+                android:angle="135"
+                android:startColor="#33FFFFFF" 
+                android:centerColor="#00FFFFFF" 
+                android:endColor="#1AFFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- LỚP 4: Surface Glare (Lớp phản quang ánh sáng trên bề mặt) -->
+    <item android:bottom="4dp" android:left="0dp" android:right="0dp" android:top="0dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="36dp" />
+            <gradient
+                android:angle="90"
+                android:startColor="#00FFFFFF"
+                android:centerColor="#1AFFFFFF"
+                android:endColor="#B3FFFFFF"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- LỚP 5: Viền Gradient đã chuyển sang code Kotlin để giả lập ánh sáng -->
+</layer-list>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tool="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/cardview_dark_background"
+        android:clickable="true">
+
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/composeCanvas"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_200dp"
+            android:layout_margin="16dp"
+            app:layout_constraintTop_toTopOf="parent"
+            tool:ignore="MissingConstraints" />
+
+        <LinearLayout
+            android:id="@+id/llChar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/dimen_16dp"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/dimen_16dp"
+            app:layout_constraintTop_toBottomOf="@id/composeCanvas">
+
+            <com.example.kotlindemo.widget.CanvasGraphView
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_weight="1" />
+
+            <View
+                android:layout_width="@dimen/dimen_12dp"
+                android:layout_height="match_parent" />
+
+            <com.example.kotlindemo.widget.CanvasGraphView
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_weight="1" />
+
+            <View
+                android:layout_width="@dimen/dimen_12dp"
+                android:layout_height="match_parent" />
+
+            <com.example.kotlindemo.widget.CanvasGraphView
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <com.example.kotlindemo.widget.CanvasGraphView
+            android:id="@+id/viewChar"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_margin="16dp"
+            app:layout_constraintTop_toBottomOf="@id/llChar" />
+
+        <com.example.kotlindemo.widget.ProgessBarView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dimen_40dp"
+            android:layout_marginHorizontal="@dimen/dimen_16dp"
+            android:layout_marginTop="@dimen/dimen_16dp"
+            app:layout_constraintTop_toBottomOf="@id/viewChar" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
