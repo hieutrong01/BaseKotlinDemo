@@ -65,5 +65,4 @@ dependencies {
     implementation("androidx.compose.material:material:1.5.4")
     implementation("androidx.compose.ui:ui-tooling-preview:1.5.4")
     debugImplementation("androidx.compose.ui:ui-tooling:1.5.4")
-    implementation("com.github.Dimezis:BlurView:version-1.6.6")
 }

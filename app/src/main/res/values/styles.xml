@@ -15,7 +15,12 @@
         <item name="android:background">@android:color/transparent</item>
     </style>
 
-<!--    <style name="MyTransparentDividerPickerTheme" parent="Theme.AppCompat.Light">-->
-<!--        <item name="android:selectionDivider">@android:color/transparent</item>-->
-<!--    </style>-->
+    <declare-styleable name="BlurView">
+        <attr name="blurOverlayColor" format="color" />
+    </declare-styleable>
+
+
+    <!--    <style name="MyTransparentDividerPickerTheme" parent="Theme.AppCompat.Light">-->
+    <!--        <item name="android:selectionDivider">@android:color/transparent</item>-->
+    <!--    </style>-->
 </resources>

@@ -2,17 +2,31 @@ package com.example.kotlindemo.components
 
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
+import android.graphics.*
+import android.graphics.drawable.Drawable
+import android.os.Build
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
+import android.view.ViewOutlineProvider
+import android.view.animation.BounceInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
+import androidx.annotation.RequiresApi
 import com.example.kotlindemo.base.extension.layoutInflater
 import com.example.kotlindemo.databinding.Uiv3BottomNavigationViewBinding
+import com.example.kotlindemo.widget.blurview.BlurTarget
+import androidx.core.graphics.toColorInt
 
 class Uiv3BottomNavigationView(context: Context, attrs: AttributeSet): FrameLayout(context,attrs) {
     private lateinit var binding: Uiv3BottomNavigationViewBinding
     private var listener: IListener? = null
+    private var isBlurSetup = false
 
     private val navItems by lazy {
         listOf(
@@ -65,15 +79,20 @@ class Uiv3BottomNavigationView(context: Context, attrs: AttributeSet): FrameLayo
         fun onChangeTab(tab: BOTTOM_TAB)
     }
 
+    private fun findActivity(context: Context): Activity? {
+        var ctx = context
+        while (ctx is ContextWrapper) {
+            if (ctx is Activity) return ctx
+            ctx = ctx.baseContext
+        }
+        return null
+    }
+
     private fun initView() {
         binding = Uiv3BottomNavigationViewBinding.inflate(layoutInflater, this, true)
-        val radius = 20f
-        val decorView = (context as android.app.Activity).window.decorView
-        val rootView = decorView.findViewById<android.view.ViewGroup>(android.R.id.content)
-        val windowBackground = decorView.background
-
-        val outlineProvider = object : android.view.ViewOutlineProvider() {
-            override fun getOutline(view: View, outline: android.graphics.Outline) {
+        
+        val outlineProvider = object : ViewOutlineProvider() {
+            override fun getOutline(view: View, outline: Outline) {
                 val bottomMargin = (4 * view.resources.displayMetrics.density).toInt()
                 val radiusPx = 36f * view.resources.displayMetrics.density
                 outline.setRoundRect(0, 0, view.width, view.height - bottomMargin, radiusPx)
@@ -82,17 +101,8 @@ class Uiv3BottomNavigationView(context: Context, attrs: AttributeSet): FrameLayo
 
         binding.blurViewMain.outlineProvider = outlineProvider
         binding.blurViewMain.clipToOutline = true
-        binding.blurViewMain.setupWith(rootView)
-            .setFrameClearDrawable(windowBackground)
-            .setBlurAlgorithm(eightbitlab.com.blurview.RenderScriptBlur(context))
-            .setBlurRadius(radius)
-
         binding.blurViewExtra.outlineProvider = outlineProvider
         binding.blurViewExtra.clipToOutline = true
-        binding.blurViewExtra.setupWith(rootView)
-            .setFrameClearDrawable(windowBackground)
-            .setBlurAlgorithm(eightbitlab.com.blurview.RenderScriptBlur(context))
-            .setBlurRadius(radius)
 
         binding.blurViewMain.foreground = createGradientBorder()
         binding.blurViewExtra.foreground = createGradientBorder()
@@ -100,28 +110,85 @@ class Uiv3BottomNavigationView(context: Context, attrs: AttributeSet): FrameLayo
         setupBottomNavAnimation()
     }
 
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        post { setupBlur() }
+    }
+
+    private fun setupBlur() {
+        if (isBlurSetup) return
+        
+        val blurTarget = findBlurTarget(this) ?: return
+        
+        var topView: View = this
+        var p = this.parent
+        while (p is View) {
+            topView = p
+            p = p.getParent()
+        }
+        val windowBackground = topView.background ?: blurTarget.background ?: android.graphics.drawable.ColorDrawable(Color.WHITE)
+        
+        val radius = 25f
+        // Reduce opacity so the blurred background text is visible instead of washed out
+        val mainOverlayColor = Color.parseColor("#4DFFFFFF") // 30% opacity
+        val extraOverlayColor = Color.parseColor("#33FFFFFF") // 20% opacity
+
+        binding.blurViewMain.setupWith(blurTarget, 1f, true)
+            .setFrameClearDrawable(windowBackground)
+            .setBlurRadius(radius)
+            .setOverlayColor(mainOverlayColor)
+
+        binding.blurViewExtra.setupWith(blurTarget, 1f, true)
+            .setFrameClearDrawable(windowBackground)
+            .setBlurRadius(radius)
+            .setOverlayColor(extraOverlayColor)
+            
+        isBlurSetup = true
+    }
+
+    private fun findBlurTarget(view: View): BlurTarget? {
+        var current = view.parent as? ViewGroup
+        while (current != null) {
+            if (current is BlurTarget) return current
+            for (i in 0 until current.childCount) {
+                val child = current.getChildAt(i)
+                if (child is BlurTarget) return child
+            }
+            current = current.parent as? ViewGroup
+        }
+        return null
+    }
+
     private fun createGradientBorder(): android.graphics.drawable.Drawable {
-        return object : android.graphics.drawable.Drawable() {
-            val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
-                style = android.graphics.Paint.Style.STROKE
+        return object : Drawable() {
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
                 strokeWidth = 1.5f * resources.displayMetrics.density
             }
 
             override fun onBoundsChange(bounds: android.graphics.Rect) {
                 super.onBoundsChange(bounds)
-                paint.shader = android.graphics.LinearGradient(
-                    0f, 0f, 0f, bounds.bottom.toFloat(),
+                val white = android.graphics.Color.parseColor("#FFFFFFFF")
+                val gray = android.graphics.Color.parseColor("#80999999") // Translucent gray
+
+                paint.shader = android.graphics.SweepGradient(
+                    bounds.exactCenterX(), bounds.exactCenterY(),
                     intArrayOf(
-                        android.graphics.Color.parseColor("#FFFFFFFF"),
-                        android.graphics.Color.parseColor("#1AFFFFFF"),
-                        android.graphics.Color.parseColor("#FFFFFFFF")
+                        gray,  // 0 degrees: Right edge -> Gray
+                        white, // 45 degrees: Bottom Right -> White
+                        gray,  // 90 degrees: Bottom edge -> Gray
+                        gray,  // 135 degrees: Bottom Left -> Gray
+                        gray,  // 180 degrees: Left edge -> Gray
+                        white, // 225 degrees: Top Left -> White
+                        white, // 270 degrees: Top edge -> White
+                        white, // 315 degrees: Top Right -> White
+                        gray   // 360 degrees: Right edge -> Gray
                     ),
-                    floatArrayOf(0f, 0.5f, 1f),
-                    android.graphics.Shader.TileMode.CLAMP
+                    null
                 )
             }
 
-            override fun draw(canvas: android.graphics.Canvas) {
+            override fun draw(canvas: Canvas) {
                 val bottomMargin = 4f * resources.displayMetrics.density
                 val rect = android.graphics.RectF(
                     bounds.left.toFloat() + paint.strokeWidth / 2,
@@ -135,6 +202,7 @@ class Uiv3BottomNavigationView(context: Context, attrs: AttributeSet): FrameLayo
 
             override fun setAlpha(alpha: Int) {}
             override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
+            @Deprecated("Deprecated in Java", ReplaceWith("PixelFormat.TRANSLUCENT", "android.graphics.PixelFormat"))
             override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
         }
     }

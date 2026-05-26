@@ -30,7 +30,7 @@
             android:clipToPadding="false">
 
             <!-- Main Pill Background (BlurView) -->
-            <eightbitlab.com.blurview.BlurView
+            <com.example.kotlindemo.widget.blurview.BlurView
                 android:id="@+id/blurViewMain"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -188,7 +188,7 @@
         </FrameLayout>
 
         <!-- Extra Menu Button -->
-        <eightbitlab.com.blurview.BlurView
+        <com.example.kotlindemo.widget.blurview.BlurView
             android:id="@+id/blurViewExtra"
             android:layout_width="78dp"
             android:layout_height="78dp"
@@ -201,7 +201,7 @@
                 android:layout_gravity="center"
                 android:src="@android:drawable/ic_menu_add"
                 app:tint="#333333" />
-        </eightbitlab.com.blurview.BlurView>
+        </com.example.kotlindemo.widget.blurview.BlurView>
 
     </LinearLayout>
 </layout>
